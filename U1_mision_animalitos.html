@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La misión de los animalitos — Números del 0 al 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f6ef;--pn:#fffdf7;--ink:#2a2f55;--mu:#596087;--ln:#cfe5d8;--sky:#bfe6f5;--h1:#9bd9a8;--h2:#63c08a;--h3:#2f9e6b;--b2:#dff1fb;--b2s:#9fcbe3;--bub:#efe8ff;--ok:#12724a;--ko:#b5472d;--t:#fff2c2;--tl:#e0b94c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13243a;--pn:#1b3350;--ink:#f3efe0;--mu:#b9c4dc;--ln:#2d4d72;--sky:#24476f;--h1:#2d7060;--h2:#1f5a49;--h3:#17493c;--b2:#2c4d73;--b2s:#183049;--bub:#34406e;--ok:#7fe0b0;--ko:#ffa58f;--t:#3a4a52;--tl:#9a8a3e}}
+:root[data-theme=dark]{--bg:#13243a;--pn:#1b3350;--ink:#f3efe0;--mu:#b9c4dc;--ln:#2d4d72;--sky:#24476f;--h1:#2d7060;--h2:#1f5a49;--h3:#17493c;--b2:#2c4d73;--b2s:#183049;--bub:#34406e;--ok:#7fe0b0;--ko:#ffa58f;--t:#3a4a52;--tl:#9a8a3e}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.45 "Fredoka","Baloo 2","Comic Sans MS","Trebuchet MS",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+:focus-visible{outline:4px solid #3d8bff;outline-offset:3px}
+header{position:relative;height:clamp(210px,28vw,270px);background:var(--sky);overflow:hidden;text-align:center}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+.hl1{fill:var(--h1)}.hl2{fill:var(--h2)}.hl3{fill:var(--h3)}
+.ht{position:relative;padding:22px 16px 0}
+h1{margin:0;font-size:clamp(1.9rem,6vw,3.3rem);line-height:1.05;font-weight:700}
+.ht p{margin:8px auto 0;max-width:34ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:8px 10px 10px;border-bottom:3px solid var(--ln);display:flex;gap:8px;align-items:center}
+.bar nav{flex:1;display:flex;gap:6px;overflow-x:auto;padding:2px}
+.pg{position:absolute;left:0;bottom:-3px;height:3px;width:0;background:var(--h3);transition:width .4s}
+.tab{font:inherit;font-weight:600;border:2px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--h3);border-color:var(--h3);color:#fff}.tab.dn::after{content:" ✓"}
+main{max-width:980px;margin:0 auto;padding:12px 14px 24px}
+.panel{background:var(--pn);border:3px solid var(--ln);border-radius:26px;padding:20px;margin:14px 0}
+h2{margin:0 0 6px;font-size:1.6rem}h3{margin:16px 0 6px}
+.mu{color:var(--mu);font-size:16px}
+.b{font:inherit;font-weight:600;border:0;border-radius:18px;padding:12px 20px;min-height:48px;background:#ffcf4a;color:#2a2f55;box-shadow:0 4px 0 #d49b17;cursor:pointer}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 #d49b17}
+.b.s{background:var(--b2);color:var(--ink);box-shadow:0 4px 0 var(--b2s)}
+.b[hidden]{display:none}
+.bar .b{padding:6px 14px;min-height:42px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.namebar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.namebar input{font:inherit;color:var(--ink);background:var(--pn);border:3px solid var(--ln);border-radius:14px;padding:10px 12px;flex:1;min-width:170px}
+.owl{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;scroll-margin-top:80px}
+.owl svg{flex:none}
+.bubble{flex:1;min-width:230px;background:var(--bub);border-radius:22px 22px 22px 4px;padding:12px 16px}
+.bubble p{margin:2px 0}
+.task,.report{display:none}.task.on,.report.on{display:block}
+.items{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;min-height:100px;padding:14px;border:3px dashed var(--ln);border-radius:22px;background:var(--bg)}
+.it{width:66px;height:66px;border-radius:50%;background:var(--pn);display:grid;place-items:center;font-size:38px;border:3px solid var(--ln);transform:rotate(var(--r,0deg))}
+.cg{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.big{font-size:2rem;min-width:84px;min-height:72px}.big.ok{background:#8ad9a2;box-shadow:0 4px 0 #4aa56d}
+.fb{min-height:1.6em;margin:10px 0;font-weight:600;text-align:center}
+.good{color:var(--ok)}.bad{color:var(--ko)}.fb.good{animation:pop .35s}
+.nb{display:block;margin:6px auto 0}
+.chick{width:68px;height:72px;cursor:grab;touch-action:none;user-select:none;border-radius:16px;transition:transform .15s}
+.chick.sel{outline:4px solid #3d8bff}.chick.lift{z-index:9;position:relative;cursor:grabbing;transition:none}
+.nests{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-top:14px}
+.nest{position:relative;min-height:150px;border-radius:20px;background:var(--t);border:3px dashed var(--tl);text-align:center;padding:8px 6px 0;cursor:pointer;overflow:hidden}
+.nn{display:block;font-size:2rem;line-height:1}
+.dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:12px;margin:5px 4px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--tl)}
+.pl{position:relative;z-index:1;display:flex;justify-content:center;height:58px}
+.ns{position:absolute;left:0;bottom:0;width:100%;height:54px}
+.pl .chick,.pl .chick svg{width:54px;height:58px;pointer-events:none}
+.no{animation:sh .4s}
+.trail{min-height:2em;text-align:center;font-weight:600;color:var(--mu)}
+.pads{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.pad{font:inherit;font-weight:700;font-size:1.7rem;width:76px;height:60px;border:0;border-radius:50%/46%;background:#8ad9a2;color:#123524;box-shadow:0 5px 0 #4aa56d;cursor:pointer}
+.pad:disabled{background:var(--b2);color:var(--mu);box-shadow:none;opacity:.7}
+.goal{width:92px;height:92px;border-radius:50%;background:#ffcf4a;color:#2a2f55;display:grid;place-items:center;margin:0 auto 10px;font-size:3.2rem;font-weight:700;box-shadow:0 5px 0 #d49b17}
+.new{filter:drop-shadow(0 0 6px #ffcf4a);animation:pop .3s}
+.pm{font-size:2rem;min-width:84px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{border:1px solid var(--ln);padding:8px;text-align:left;vertical-align:top}th{background:var(--bg)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.cmpb{display:block;min-height:130px;padding:14px 8px}.cmpb .dots{min-height:20px}
+.seq{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.cell,.gap{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:2rem;font-weight:700;background:var(--b2);border:3px solid var(--b2s)}
+.gap{background:var(--t);border:3px dashed var(--tl)}
+a.b{text-decoration:none;display:inline-flex;align-items:center}a.b[hidden]{display:none}
+footer{text-align:center;padding:10px 16px 24px;color:var(--mu);font-size:15px}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes pop{50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+body>:not(main),main>:not(#rpt){display:none!important}
+body{background:#fff}
+#rpt{display:block!important;background:#fff!important;color:#111!important;border:0;padding:0;margin:0}
+#rpt .noprint{display:none!important}
+#rpt td,#rpt th{border-color:#999;background:#fff}
+}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="690" cy="66" r="34" fill="#ffcf4a"/>
+<g fill="#fff" opacity=".85"><ellipse cx="110" cy="62" rx="46" ry="14"/><ellipse cx="140" cy="52" rx="30" ry="13"/><ellipse cx="540" cy="46" rx="40" ry="12"/></g>
+<path class="hl1" d="M0 150 Q150 96 300 140 T600 130 T800 118 V200H0Z"/>
+<path class="hl2" d="M0 176 Q200 128 400 166 T800 150 V200H0Z"/>
+<path class="hl3" d="M0 200 V190 Q250 162 500 192 T800 182 V200Z"/>
+<g font-size="34"><text x="70" y="160">🦊</text><text x="360" y="176">🐻</text><text x="560" y="150">🐰</text><text x="720" y="174">🐞</text></g>
+</svg>
+<div class="ht"><h1>La misión de los animalitos</h1><p>Cuenta, ordena y descubre los números del 0 al 10 con los amigos del bosque.</p></div>
+</header>
+<div class="bar noprint">
+<nav aria-label="Actividades"></nav>
+<button class="b" id="pb" onclick="pdf()">📄 PDF</button><a class="b s" id="pl" hidden target="_blank" rel="noopener">⬇️ Guardar PDF</a>
+<span class="pg" id="pg"></span>
+</div>
+<main>
+<section class="panel namebar"><label for="st"><b>¿Cómo te llamas?</b></label><input id="st" placeholder="Escribe tu nombre" maxlength="70" autocomplete="off"><label for="gr">Clase</label><input id="gr" placeholder="1.º de Primaria" maxlength="30" style="max-width:190px"></section>
+<section class="panel owl noprint" id="owl">
+<svg viewBox="0 0 80 80" width="84" height="84" aria-hidden="true"><ellipse cx="40" cy="46" rx="26" ry="28" fill="#8b6bd0"/><path d="M18 24 L24 8 L34 20Z M62 24 L56 8 L46 20Z" fill="#8b6bd0"/><ellipse cx="40" cy="56" rx="15" ry="16" fill="#e9defc"/><circle cx="30" cy="35" r="11" fill="#fff"/><circle cx="50" cy="35" r="11" fill="#fff"/><circle cx="31" cy="36" r="5" fill="#2a2f55"/><circle cx="49" cy="36" r="5" fill="#2a2f55"/><circle cx="32.5" cy="34" r="1.6" fill="#fff"/><circle cx="50.5" cy="34" r="1.6" fill="#fff"/><path d="M36 42 L44 42 L40 50Z" fill="#ffb02e"/></svg>
+<div class="bubble"><b>Oliva, tu búho ayudante</b><p id="bub"></p><p class="mu" id="sl"></p>
+<div class="row"><button class="b s" onclick="speak()">🔊 Escuchar</button><button class="b s" onclick="hint()">💡 Pista</button><button class="b s" id="vb" onclick="tv()">🔈 Voz activada</button><button class="b s" onclick="newGame()">🔄 Nueva partida</button></div></div>
+</section>
+
+<section class="panel task" id="t0"><h2>1. ¿Cuántos hay? 🔢</h2><p id="cq"></p>
+<div class="items" id="ct" aria-label="Animalitos para contar"></div><div class="cg" id="cc"></div>
+<div class="fb" id="f0" aria-live="polite"></div><button class="b nb" id="nb0" hidden onclick="adv(0)"></button></section>
+
+<section class="panel task" id="t1"><h2>2. Cada pollito a su nido 🪺</h2>
+<p>Mira el número del pollito. Arrástralo al nido con el mismo número. En pantalla táctil también puedes tocar el pollito y luego el nido.</p>
+<div class="items" id="chs" aria-label="Pollitos"></div><div class="nests" id="nt"></div>
+<div class="fb" id="f1" aria-live="polite"></div><button class="b nb" id="nb1" hidden onclick="adv(1)"></button></section>
+
+<section class="panel task" id="t2"><h2>3. La ranita cruza el estanque 🐸</h2><p id="pq"></p>
+<div class="trail" id="cr" aria-live="polite"></div><div class="pads" id="pp"></div>
+<div class="fb" id="f2" aria-live="polite"></div><button class="b nb" id="nb2" hidden onclick="adv(2)"></button></section>
+
+<section class="panel task" id="t3"><h2>4. Completa las bellotas 🌰</h2><p id="aq"></p>
+<div class="goal" id="gn" aria-label="Número que hay que formar"></div>
+<div class="items" id="ac" aria-label="Bellotas"></div>
+<div class="row" style="justify-content:center"><button class="b s pm" onclick="chg(-1)" aria-label="Quitar una bellota">−</button><button class="b pm" onclick="chg(1)" aria-label="Añadir una bellota">+</button><button class="b" onclick="chk()">Comprobar</button></div>
+<div class="fb" id="f3" aria-live="polite"></div><button class="b nb" id="nb3" hidden onclick="adv(3)"></button></section>
+
+<section class="panel task" id="t4"><h2>5. ¿Cuál es mayor o menor? ⚖️</h2><p id="mq"></p>
+<div class="cmp" id="mc"></div>
+<div class="fb" id="f4" aria-live="polite"></div><button class="b nb" id="nb4" hidden onclick="adv(4)"></button></section>
+
+<section class="panel task" id="t5"><h2>6. El número que falta 🍄</h2><p id="sq"></p>
+<div class="seq" id="sr" aria-label="Fila de números"></div><div class="cg" id="so"></div>
+<div class="fb" id="f5" aria-live="polite"></div><button class="b nb" id="nb5" hidden onclick="adv(5)"></button></section>
+
+<section class="panel report" id="rpt"><h2>Informe de aprendizaje</h2>
+<p><b>La misión de los animalitos</b> · Números del 0 al 10</p><p id="rpn"></p><p id="rpd"></p>
+<h3>Resultados</h3><div class="tw"><table><thead><tr><th>Actividad</th><th>Resultado</th><th>Pruebas de esta partida</th></tr></thead><tbody id="rr"></tbody></table></div>
+<h3>Valoración global</h3><p id="ov"></p>
+<h3>Relación orientativa con la LOMLOE (Matemáticas, 1.º de Primaria)</h3><ul id="lo"></ul><p class="mu" id="nt2"></p>
+<div class="row noprint"><button class="b" onclick="pdf()">📄 Descargar informe en PDF</button><button class="b s" onclick="window.print()">🖨️ Imprimir</button><button class="b s" onclick="newGame()">🔄 Nueva partida</button></div>
+</section>
+</main>
+<footer>Recurso didáctico interactivo · Números del 0 al 10 · Primer curso de Primaria</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),R=n=>Math.floor(Math.random()*n);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nums=(a,b)=>Array.from({length:b-a+1},(_,k)=>a+k);
+const AN=[['🦋','las mariposas'],['🐝','las abejas'],['🐌','los caracoles'],['🐸','las ranas'],['🐿️','las ardillas'],['🐟','los peces'],['🐢','las tortugas']];
+const TABS=['1 Cuenta','2 Nidos','3 Ordena','4 Bellotas','5 Compara','6 Series','Informe'];
+const INS=['Cuenta los dibujos y toca el número que dice cuántos hay.','Lleva cada pollito al nido que tiene su mismo número.','Toca los números en orden, del más pequeño al más grande.','Añade bellotas hasta llegar al número grande.','Toca el número que cumple lo que pide: el mayor o el menor.','Mira los números de al lado y toca el que falta en la fila.'];
+const HINT=['Toca con el dedo cada dibujo, uno por uno. Si no hay ninguno, la respuesta es cero.','Mira el número de la barriga del pollito. Busca el nido con ese mismo número.','Empieza por el número más pequeño. Después busca el siguiente.','Cuenta las bellotas que ya hay. Añade las que faltan para llegar al número grande.','Fíjate en los puntitos: más puntitos es un número mayor.','Cuenta de uno en uno desde el primer número de la fila.'];
+const LB=['Contar y relacionar cantidad y número','Relacionar numeral y cantidad','Ordenar la serie numérica','Completar una cantidad','Comparar números (mayor y menor)','Completar series numéricas'];
+const DT=[x=>'Cantidades: '+x.r.map(r=>r.n).join(', '),x=>'Pollitos: '+x.r[0].c.join(', '),x=>'Tramos: '+x.r.map(r=>r.s+' a '+(r.s+r.l-1)).join(' y '),x=>'Metas: '+x.r.map(r=>r.g).join(', '),x=>'Parejas: '+x.r.map(r=>r.a+' y '+r.b+' ('+r.w+')').join(', '),x=>'Series: '+x.r.map(r=>'del '+r.s+' al '+(r.s+4)).join(', ')];
+const LO=[['Comprensión del número','reconocer, representar, ordenar y contar cantidades del 0 al 10, incluido el cero.'],['Resolución de situaciones sencillas','interpretar consignas, elegir una acción y comprobar el resultado en contextos lúdicos.'],['Comunicación matemática','expresar cantidades con palabras, numerales y representaciones concretas.'],['Actitud y autonomía','perseverar, usar pistas y revisar las respuestas.']];
+const NOTE='La actividad aporta evidencias iniciales vinculadas al currículo del primer ciclo. La valoración debe completarse con observación docente y otras tareas; no es una calificación oficial. Marco de referencia: LOMLOE, Real Decreto 157/2022 (enseñanzas mínimas de Primaria) y currículo autonómico aplicable.';
+const chick=n=>`<svg viewBox="0 0 70 74" width="64" height="68"><ellipse cx="33" cy="46" rx="23" ry="21" fill="#ffd34d"/><circle cx="33" cy="25" r="16" fill="#ffd34d"/><circle cx="27" cy="23" r="2.6" fill="#2a2f55"/><circle cx="39" cy="23" r="2.6" fill="#2a2f55"/><path d="M30 29 L36 29 L33 35Z" fill="#ff8a2a"/><path d="M30 10 Q33 2 36 10" stroke="#f0a500" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 66 v6 M40 66 v6" stroke="#ff8a2a" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="54" r="13" fill="#fff" stroke="#f0a500" stroke-width="3"/><text x="53" y="59.5" text-anchor="middle" font-size="${n>9?14:17}" font-weight="700" fill="#2a2f55" font-family="Fredoka,sans-serif">${n}</text></svg>`;
+const acorn=c=>`<svg viewBox="0 0 40 48" width="46" height="54" class="${c||''}"><path d="M8 20 Q8 44 20 46 Q32 44 32 20Z" fill="#c98b4e"/><path d="M5 21 Q5 8 20 8 Q35 8 35 21Z" fill="#7a4a24"/><path d="M20 8 V2" stroke="#7a4a24" stroke-width="3" stroke-linecap="round"/></svg>`;
+const NS='<svg class="ns" viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q60 70 118 8 L112 30 Q60 62 8 30Z" fill="#b5793c"/><path d="M14 22 Q60 48 106 22 M24 32 Q60 52 96 32" stroke="#8a5424" stroke-width="3" fill="none"/></svg>';
+let S,sel=null,vOn=true,vc=null;
+const M=i=>S.m[i];
+
+/* Voz: aguda, viva y rápida, con frases cortas y entonación variable */
+function pv(){const v=speechSynthesis.getVoices().filter(x=>/^es/i.test(x.lang)),f=/paulina|m[oó]nica|marisol|sabina|luc[ií]a|laura|elvira|helena|google espa|female|femenin/i;vc=v.find(x=>f.test(x.name))||v.find(x=>/es[-_]ES/i.test(x.lang))||v[0]||null}
+if('speechSynthesis' in window){pv();speechSynthesis.onvoiceschanged=pv}
+function speak(t){if(!vOn||!('speechSynthesis' in window))return;speechSynthesis.cancel();t=(t||$('bub').textContent).replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/gu,'');(t.match(/[^.!?¡¿]+[.!?]*/g)||[]).forEach(s=>{s=s.trim();if(!s)return;const u=new SpeechSynthesisUtterance(s),ex=/!/.test(s);u.lang='es-ES';if(vc)u.voice=vc;u.pitch=ex?2:1.82+Math.random()*.18;u.rate=ex?1.14:1.04;speechSynthesis.speak(u)})}
+function tv(){vOn=!vOn;if(!vOn&&'speechSynthesis' in window)speechSynthesis.cancel();$('vb').textContent=vOn?'🔈 Voz activada':'🔇 Voz apagada'}
+const say=t=>$('bub').textContent=t;
+function fb(m,k,t){const f=$('f'+m);f.textContent=t;f.className='fb '+k;say(t);speak(t)}
+function hint(){const t=HINT[S.cur]||'¡Lo estás haciendo muy bien!';say(t);speak(t)}
+
+/* Cada partida genera pruebas nuevas */
+function newGame(){
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ const an=sh(AN),cn=sh(nums(0,10)).slice(0,3),l1=6+R(5),l2=5+R(3);
+ const mk1=r=>({r,i:0,e:0,t:0,done:0});
+ S={cur:0,m:[
+  mk1(cn.map((n,k)=>({n,a:an[k]}))),
+  mk1([{c:sh(nums(1,10)).slice(0,6)}]),
+  mk1([{s:0,l:l1},{s:1+R(11-l2),l:l2}]),
+  mk1(sh(nums(2,10)).slice(0,3).map(g=>({g,h:1+R(g-1)}))),
+  mk1(sh(['mayor','menor',R(2)?'mayor':'menor']).map(w=>{const a=R(11);let b=R(11);while(b===a)b=R(11);return{a,b,w}})),
+  mk1([0,1,2].map(()=>({s:R(7),k:1+R(3)})))]};
+ rc();rn();rp();ra();rm();rs();go(0,1)}
+function ini(m){const x=M(m);x.lock=0;$('f'+m).textContent='';$('nb'+m).hidden=1;return x}
+function win(m,t){const x=M(m),last=x.i>=x.r.length-1;x.lock=1;if(last)x.done=1;fb(m,'good',t);const b=$('nb'+m);b.textContent=!last?'Siguiente ronda':m<5?'Siguiente misión':'Ver mi informe';b.hidden=0;upd()}
+function adv(m){const x=M(m);if(x.i<x.r.length-1){x.i++;[rc,rn,rp,ra,rm,rs][m]();upd()}else go(m<5?m+1:6)}
+function upd(){$('pg').style.width=S.m.filter(x=>x.done).length*100/6+'%';
+ document.querySelectorAll('.bar nav button').forEach((b,i)=>{b.classList.toggle('on',i===S.cur);b.classList.toggle('dn',i<6&&!!S.m[i].done)});
+ const c=S.cur,x=S.m[c];$('sl').textContent=c>5?'¡Misión terminada!':`Misión ${c+1} de 6 · ronda ${x.i+1} de ${x.r.length}`}
+function go(n,q){S.cur=n;document.querySelectorAll('.task,.report').forEach(e=>e.classList.remove('on'));
+ if(n===6){mk();$('rpt').classList.add('on');say('¡Has llegado al final! Aquí está tu informe.')}else{$('t'+n).classList.add('on');say(INS[n])}
+ upd();if(!q)$('owl').scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* 1. Contar */
+function rc(){const x=ini(0),r=x.r[x.i];
+ $('ct').innerHTML=r.n?Array.from({length:r.n},()=>`<span class="it" style="--r:${R(17)-8}deg">${r.a[0]}</span>`).join(''):'<span class="mu">Mira bien el prado…</span>';
+ $('cq').textContent='Cuenta '+r.a[1]+' y toca el número.';$('cc').innerHTML='';
+ sh([r.n,...sh(nums(0,10).filter(v=>v!==r.n)).slice(0,3)]).forEach(v=>{const b=document.createElement('button');b.className='b s big';b.textContent=v;
+  b.onclick=()=>{if(x.lock)return;x.t++;if(v===r.n){b.classList.add('ok');win(0,r.n?`¡Muy bien! Hay ${v}.`:'¡Muy bien! No hay ninguna. Es el cero.')}else{x.e++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),450);fb(0,'bad','Cuenta otra vez, despacito.')}};$('cc').append(b)})}
+
+/* 2. Pollitos y nidos (arrastrar o tocar) */
+let dr=null;
+function pickC(c){if(M(1).lock)return;sel&&sel.classList.remove('sel');sel=c;c.classList.add('sel');say('Es el pollito '+c.dataset.n+'. ¿Dónde está su nido?');speak()}
+function bind(c){
+ c.onpointerdown=e=>{dr={t:c,x:e.clientX,y:e.clientY,m:0};c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!dr||dr.t!==c)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.hypot(dx,dy)>6)dr.m=1;if(dr.m){c.classList.add('lift');c.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`}};
+ c.onpointerup=e=>{if(!dr||dr.t!==c)return;const d=dr;dr=null;c.style.transform='';c.classList.remove('lift');
+  if(d.m){c.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);c.style.pointerEvents='';const n=el&&el.closest('.nest');if(n)drop(c,n)}else pickC(c)};
+ c.onpointercancel=()=>{dr=null;c.style.transform='';c.classList.remove('lift')};
+ c.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();pickC(c)}}}
+function drop(c,nest){const x=M(1);if(x.lock)return;x.t++;
+ if(c.dataset.n===nest.dataset.n){nest.querySelector('.pl').append(c);c.classList.remove('sel');c.tabIndex=-1;c.onpointerdown=null;sel=null;
+  if(!$('chs').children.length)win(1,'¡Todos los pollitos están en su nido!');else{$('f1').textContent='¡Ese es su nido!';$('f1').className='fb good'}}
+ else{x.e++;nest.classList.add('no');setTimeout(()=>nest.classList.remove('no'),450);fb(1,'bad','Ese es el nido '+nest.dataset.n+'. Busca el '+c.dataset.n+'.')}}
+function rn(){const x=ini(1),c=x.r[0].c;sel=null;$('chs').innerHTML='';$('nt').innerHTML='';
+ c.forEach(n=>{const e=document.createElement('div');e.className='chick';e.dataset.n=n;e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','Pollito número '+n);e.innerHTML=chick(n);bind(e);$('chs').append(e)});
+ sh(c).forEach(n=>{const e=document.createElement('div');e.className='nest';e.dataset.n=n;e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','Nido número '+n);
+  e.innerHTML=`<b class="nn">${n}</b><span class="dots">${'<i></i>'.repeat(n)}</span><div class="pl"></div>${NS}`;
+  e.onclick=()=>sel&&drop(sel,e);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();sel&&drop(sel,e)}};$('nt').append(e)})}
+
+/* 3. Ordenar */
+function rp(){const x=ini(2),r=x.r[x.i],e=r.s+r.l-1,tr=[];x.nx=r.s;$('cr').textContent='🐸';
+ $('pq').textContent=`Toca los números en orden: empieza en el ${r.s} y llega al ${e}.`;$('pp').innerHTML='';
+ sh(nums(r.s,e)).forEach(n=>{const b=document.createElement('button');b.className='pad';b.textContent=n;
+  b.onclick=()=>{if(x.lock||b.disabled)return;x.t++;
+   if(n===x.nx){b.disabled=1;x.nx++;tr.push(n);$('cr').textContent='🐸  '+tr.join(' → ');if(n===e)win(2,'¡La ranita cruzó el estanque!');else{$('f2').textContent='¡Sí! Ahora busca el '+x.nx+'.';$('f2').className='fb good'}}
+   else{x.e++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),450);fb(2,'bad','Busca el '+x.nx+'.')}};$('pp').append(b)})}
+
+/* 4. Bellotas */
+function drawA(){const x=M(3),r=x.r[x.i];$('ac').innerHTML=acorn().repeat(r.h)+acorn('new').repeat(x.a)}
+function ra(){const x=ini(3),r=x.r[x.i];x.a=0;$('gn').textContent=r.g;$('aq').textContent=`Hay ${r.h} ${r.h===1?'bellota':'bellotas'}. ¡Completa hasta llegar al ${r.g}!`;drawA()}
+function chg(d){const x=M(3),r=x.r[x.i];if(x.lock)return;x.a=Math.max(0,Math.min(10-r.h,x.a+d));drawA()}
+function chk(){const x=M(3),r=x.r[x.i];if(x.lock)return;x.t++;const t=r.h+x.a;
+ if(t===r.g)win(3,`¡Exacto! Faltaban ${x.a}.`);else{x.e++;fb(3,'bad',t<r.g?'Todavía faltan bellotas.':'¡Te has pasado! Quita alguna.')}}
+
+/* 5. Mayor o menor */
+function rm(){const x=ini(4),r=x.r[x.i],ok=r.w==='mayor'?Math.max(r.a,r.b):Math.min(r.a,r.b);
+ $('mq').textContent=r.w==='mayor'?'Toca el número mayor, el que tiene más.':'Toca el número menor, el que tiene menos.';$('mc').innerHTML='';
+ sh([r.a,r.b]).forEach(v=>{const b=document.createElement('button');b.className='b s cmpb';b.innerHTML=`<span class="nn">${v}</span><span class="dots">${'<i></i>'.repeat(v)}</span>`;b.setAttribute('aria-label','Número '+v);
+  b.onclick=()=>{if(x.lock)return;x.t++;if(v===ok){b.classList.add('ok');win(4,`¡Muy bien! El ${v} es el ${r.w}.`)}else{x.e++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),450);fb(4,'bad','Mira los puntitos y prueba otra vez.')}};$('mc').append(b)})}
+
+/* 6. Serie con hueco */
+function rs(){const x=ini(5),r=x.r[x.i],q=r.s+r.k;
+ $('sq').textContent='Falta un número en la fila. ¿Cuál es?';
+ $('sr').innerHTML=nums(0,4).map(k=>k===r.k?'<span class="gap" id="gp">?</span>':`<span class="cell">${r.s+k}</span>`).join('');$('so').innerHTML='';
+ sh([q,...sh(nums(0,10).filter(v=>v!==q)).slice(0,2)]).forEach(v=>{const b=document.createElement('button');b.className='b s big';b.textContent=v;
+  b.onclick=()=>{if(x.lock)return;x.t++;if(v===q){b.classList.add('ok');$('gp').textContent=q;win(5,`¡Eso es! Faltaba el ${q}.`)}else{x.e++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),450);fb(5,'bad','Cuenta desde el primer número.')}};$('so').append(b)})}
+
+/* Informe */
+function rep(){const L=S.m.map(x=>x.done?(x.e<=1?'Logrado':'En proceso'):x.t?'En proceso':'Pendiente'),n=L.filter(v=>v==='Logrado').length;
+ return{name:$('st').value.trim()||'No indicado',group:$('gr').value.trim()||'1.º de Primaria',date:new Date().toLocaleDateString('es-ES'),
+ rows:S.m.map((x,i)=>[LB[i],L[i],DT[i](x)+'. Errores: '+x.e+'.']),
+ ov:n+' de 6 actividades logradas. '+(n===6?'Muestra un buen desempeño en las tareas propuestas.':'Conviene repetir las actividades pendientes o en proceso con apoyo y material concreto.')}}
+function mk(){const d=rep();$('rpn').textContent='Nombre: '+d.name+' · Clase: '+d.group;$('rpd').textContent='Fecha: '+d.date;$('ov').textContent=d.ov;$('nt2').textContent=NOTE;
+ $('rr').innerHTML='';d.rows.forEach(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.append(td)});$('rr').append(tr)});
+ $('lo').innerHTML='';LO.forEach(([a,b])=>{const li=document.createElement('li'),s=document.createElement('b');s.textContent=a+': ';li.append(s,b);$('lo').append(li)})}
+function mkPdf(d){const p=new window.jspdf.jsPDF({unit:'mm',format:'a4'});let y=38;const nl=h=>{if(y+h>284){p.addPage();y=16}};
+ p.setFillColor(47,158,107);p.rect(0,0,210,28,'F');p.setTextColor(255);p.setFont('helvetica','bold');p.setFontSize(19);p.text('Informe de aprendizaje',15,13);p.setFont('helvetica','normal');p.setFontSize(11);p.text('La misión de los animalitos · Números del 0 al 10',15,21);p.setTextColor(30);
+ const W=(t,s,b,g)=>{p.setFont('helvetica',b?'bold':'normal');p.setFontSize(s);p.splitTextToSize(t,180).forEach(l=>{nl(s*.45);p.text(l,15,y);y+=s*.45});y+=g};
+ W('Nombre: '+d.name+'   Clase: '+d.group,11,1,1);W('Fecha: '+d.date,10,0,5);W('Resultados',13,1,2);
+ const cx=[15,67,95],cw=[52,28,100],row=(c,b,f)=>{p.setFont('helvetica',b?'bold':'normal');p.setFontSize(9);const L=c.map((t,i)=>p.splitTextToSize(t,cw[i]-3)),h=Math.max(...L.map(l=>l.length))*4.2+3;nl(h);
+  if(f){p.setFillColor(223,241,251);p.rect(15,y,180,h,'F')}L.forEach((l,i)=>{p.text(l,cx[i]+1.5,y+4.5);p.rect(cx[i],y,cw[i],h)});y+=h};
+ row(['Actividad','Resultado','Pruebas de esta partida'],1,1);d.rows.forEach(r=>row(r,0,0));y+=6;
+ W('Valoración global',13,1,2);W(d.ov,10,0,5);W('Relación orientativa con la LOMLOE (Matemáticas, 1.º de Primaria)',12,1,2);
+ LO.forEach(([a,b])=>W('- '+a+': '+b,10,0,1.5));y+=2;W(NOTE,9,0,0);
+ return new Blob([p.output('arraybuffer')],{type:'application/pdf'})}
+/* El PDF se genera desde cualquier vista (también sin haber terminado). Si el navegador bloquea la descarga, queda un enlace visible y, como último recurso, se abre la impresión */
+async function pdf(){const pb=$('pb');pb.textContent='⏳ …';
+ try{mk();const d=rep();
+  if(!(window.jspdf&&window.jspdf.jsPDF))throw 0;
+  const blob=mkPdf(d),fn='informe-animalitos-'+(d.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'alumno')+'.pdf';
+  const dl=window.claude&&window.claude.use?await window.claude.use('downloads').catch(()=>null):null;
+  if(dl)await dl.save({filename:fn,data:blob});
+  else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.append(a);a.click();a.remove();
+   const l=$('pl');l.href=u;l.download=fn;l.hidden=0}
+ }catch(e){if(!e||e.code!=='declined')window.print()}
+ pb.textContent='📄 PDF'}
+window.addEventListener('beforeprint',mk);
+TABS.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=t;b.onclick=()=>go(i);document.querySelector('.bar nav').append(b)});
+newGame();
+</script>
+</body>
+</html>
